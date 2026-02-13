@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --color-terminal: #0a0e17;
+  --color-panel: #111827;
+  --color-panel-light: #1a2236;
+  --color-border: #1e293b;
+  --color-accent: #6366f1;
+  --color-accent-light: #818cf8;
+  --color-neon-green: #00ff88;
+  --color-neon-red: #ff3366;
+  --color-neon-blue: #00aaff;
+  --color-neon-yellow: #ffcc00;
+  --color-neon-orange: #ff8800;
+}
+
+* { scrollbar-width: thin; scrollbar-color: #1e293b transparent; }
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 3px; }
+
+@keyframes pulse-glow { 0%,100% { opacity: 0.6; } 50% { opacity: 1; } }
+@keyframes slide-in { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+@keyframes ticker-scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+@keyframes fade-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+.animate-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+.animate-slide-in { animation: slide-in 0.3s ease-out; }
+.animate-ticker { animation: ticker-scroll 30s linear infinite; }
+.animate-fade-up { animation: fade-up 0.5s ease-out forwards; }
+
+.glass-panel {
+  background: linear-gradient(135deg, rgba(17,24,39,0.95), rgba(15,23,42,0.85));
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(99,102,241,0.15);
+}
+
+.metric-card {
+  background: linear-gradient(180deg, rgba(17,24,39,1) 0%, rgba(15,23,42,0.8) 100%);
+  border: 1px solid rgba(30,41,59,0.8);
+  transition: all 0.2s;
+}
+.metric-card:hover { border-color: rgba(99,102,241,0.4); transform: translateY(-1px); }
